@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gift Card Store Preview</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="A preview of a one-page gift card store with a navy header and gold buttons. Visitors search and filter cards, pick amounts, fill a slide-out cart and try a demo checkout. No payment is taken and no email is sent.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--navy:#0d1b3e;--gold:#f2b705;--ink:#172033;--mute:#5b6478;--line:#e4e7ee;--soft:#f6f7fa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+h1,h2,h3{line-height:1.15;margin:0 0 10px}h2{font-size:28px}
+section{padding:44px 18px;max-width:1120px;margin:0 auto;scroll-margin-top:120px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;min-height:44px}
+.gold{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700}
+input,select,textarea{width:100%;border:1px solid #c9cedb;border-radius:10px;padding:10px 12px;min-height:44px;background:#fff}
+:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+.demo{background:#fff4cc;text-align:center;font-size:13px;padding:6px 12px}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px}
+.logo{font-weight:800;font-size:19px}.logo span{color:var(--gold)}
+.trust{font-size:12.5px;text-align:center;background:#172a5c;padding:5px 10px}
+@media(max-width:620px){.mid{display:none}}
+</style>
+<div class="demo"><b>Demo preview.</b> No payments are taken, no emails are sent. Store name, prices, fees and policies are samples. Not affiliated with any brand shown.</div>
+<header>
+ <div class="bar"><div class="logo">Your<span>Store</span></div><div class="mid">Instant Email Delivery</div><button class="gold" id="cartBtn">Cart (0) · $0.00</button></div>
+ <div class="trust">No account needed • Delivered by email • Secure checkout • $10 to $500</div>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,58px);color:var(--navy)}.hero p{font-size:19px;color:var(--mute)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.chips{margin-top:18px}.chips button{border-radius:99px;font-weight:600}
+.hero svg{width:100%;height:auto}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+</style>
+<section class="hero">
+ <div>
+  <h1>The Gift Card They Actually Want</h1>
+  <p>Pick a brand, pick an amount, send it by email in minutes. Perfect for birthdays, thank-yous, holidays, and last-minute gifts.</p>
+  <div class="row"><button class="gold" data-go="Best Sellers">Shop Best Sellers</button><button class="gold" id="sendNow">Send a Gift Now</button></div>
+  <div class="row chips" id="heroBrands"></div>
+ </div>
+ <svg viewBox="0 0 480 380" role="img" aria-label="Illustration of a wrapped gift box with gift cards">
+  <defs>
+   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#15295c"/><stop offset="1" stop-color="#0d1b3e"/></linearGradient>
+   <linearGradient id="au" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffdd6b"/><stop offset="1" stop-color="#d99a00"/></linearGradient>
+   <linearGradient id="c1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7b5cff"/><stop offset="1" stop-color="#3b23a8"/></linearGradient>
+   <linearGradient id="c2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22c3a6"/><stop offset="1" stop-color="#0b6e67"/></linearGradient>
+  </defs>
+  <rect width="480" height="380" rx="28" fill="url(#bg)"/>
+  <circle cx="240" cy="170" r="140" fill="#fff" opacity=".05"/>
+  <g transform="rotate(-16 150 130)"><rect x="70" y="80" width="170" height="108" rx="14" fill="url(#c1)"/><rect x="90" y="102" width="34" height="24" rx="5" fill="url(#au)"/><rect x="90" y="156" width="100" height="10" rx="5" fill="#fff" opacity=".6"/></g>
+  <g transform="rotate(14 330 135)"><rect x="248" y="82" width="170" height="108" rx="14" fill="url(#c2)"/><circle cx="385" cy="112" r="16" fill="#fff" opacity=".35"/><rect x="268" y="158" width="100" height="10" rx="5" fill="#fff" opacity=".6"/></g>
+  <ellipse cx="240" cy="338" rx="150" ry="14" fill="#000" opacity=".3"/>
+  <rect x="135" y="200" width="210" height="135" rx="10" fill="#fff"/><rect x="345" y="200" width="0" height="0"/>
+  <rect x="120" y="170" width="240" height="46" rx="10" fill="#eef1f8"/>
+  <rect x="222" y="170" width="36" height="165" fill="url(#au)"/>
+  <path d="M240 170C200 100 150 135 185 163Q205 176 240 170C280 100 330 135 295 163Q275 176 240 170Z" fill="url(#au)"/>
+  <circle cx="240" cy="166" r="14" fill="#ffd34d"/>
+  <g fill="#ffd34d"><path d="M70 270l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><path d="M410 250l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M420 50l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g>
+ </svg>
+</section>
+
+<style>
+.tools{display:grid;grid-template-columns:1fr 200px;gap:10px;margin:12px 0}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}.pills button{white-space:nowrap;border-radius:99px}
+.pills button[aria-pressed=true]{background:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 16px #0d1b3e0d;min-width:0}
+.card>svg{width:100%;height:auto;border-radius:12px}.card h3{margin:0;font-size:18px}.card p{margin:0;color:var(--mute);font-size:14px}
+.amts{display:flex;flex-wrap:wrap;gap:6px}.amts button{padding:6px 10px;flex:1}
+.amts button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}
+.err{color:#b3261e;font-size:13px}.tiny{font-size:12.5px;color:var(--mute)}
+@media(max-width:520px){.tools{grid-template-columns:1fr}}
+</style>
+<section id="shop">
+ <h2>Shop gift cards</h2>
+ <div class="tools">
+  <input id="search" type="search" placeholder="Search brands, e.g. Star" aria-label="Search brands">
+  <select id="sort" aria-label="Sort"><option value="f">Featured (sample order)</option><option value="a">A to Z</option><option value="z">Z to A</option></select>
+ </div>
+ <div class="pills" id="pills"></div>
+ <p class="tiny" id="count" aria-live="polite"></p>
+ <div class="grid" id="grid"></div>
+</section>
+
+<style>
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.cats button{text-align:left;padding:18px;border-radius:16px;background:var(--soft)}
+.cats svg{width:54px;height:54px;display:block;margin-bottom:8px}.cats b{display:block;font-size:18px}
+</style>
+<section><h2>Shop by Category</h2><div class="cats" id="cats"></div></section>
+
+<style>
+.how{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.how ol{list-style:none;padding:0;margin:0}.how li{display:flex;gap:14px;margin-bottom:18px}
+.num{flex:0 0 40px;height:40px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-weight:800}
+.mail{border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px #0d1b3e1a;background:#fff}
+.mail .h{background:var(--soft);padding:10px 14px;font-size:13px}.mail .b{padding:18px;text-align:center;overflow-wrap:anywhere}
+.mail .g{background:linear-gradient(135deg,#15295c,#3b23a8);color:#fff;border-radius:12px;padding:22px;margin:12px 0}
+@media(max-width:760px){.how{grid-template-columns:1fr}}
+</style>
+<section><h2>How It Works</h2>
+ <div class="how">
+  <ol>
+   <li><span class="num">1</span><div><b>Pick a card and amount</b></div></li>
+   <li><span class="num">2</span><div><b>Add who it's for</b><br>Name, email, and a short message</div></li>
+   <li><span class="num">3</span><div><b>Check out</b><br>The gift card is emailed to them, and you get a receipt</div></li>
+  </ol>
+  <div class="mail" aria-label="Sample recipient email">
+   <div class="h">From: YourStore · Subject: Alex sent you a gift card</div>
+   <div class="b"><b>Hi Jordan, you have a gift!</b><div class="g">Starbucks Gift Card<br><b style="font-size:30px">$25</b></div>"Happy birthday! Coffee is on me."<p><span style="display:inline-block;padding:10px 16px;border-radius:10px;background:var(--gold);font-weight:700">View your card</span></p><div class="tiny">Sample email</div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.safe{background:var(--soft);border-radius:18px;padding:22px}.warn{border-left:5px solid #b3261e;background:#fff;padding:12px 14px;border-radius:8px}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:32px}
+footer{background:var(--navy);color:#dbe1f2;padding:30px 18px;text-align:center;font-size:14px}
+footer button{background:none;border:0;color:#fff;text-decoration:underline}
+</style>
+<section><div class="safe"><h2>Trust and Safety</h2>
+ <p class="warn"><b>Scam warning:</b> Never pay taxes, fees, or bills with gift cards. No legitimate company will ask you to.</p>
+ <p><b>Sample refund policy:</b> Gift card sales are final once delivered; undelivered orders can be refunded.</p>
+ <div class="row"><button data-info="balance">Check your balance</button><button data-info="resend">Lost email? Resend delivery</button></div>
+</div></section>
+<section><h2>FAQ</h2>
+ <details><summary>How fast is delivery?</summary><p>Sample answer: within minutes of payment.</p></details>
+ <details><summary>Can I schedule it for a birthday?</summary><p>Yes. Pick a delivery date in the cart.</p></details>
+ <details><summary>Can I send it to myself?</summary><p>Yes. Tick "Send to myself" in the cart.</p></details>
+ <details><summary>Does it expire?</summary><p>It depends on the brand and card. The real store must show each card's terms before purchase.</p></details>
+ <details><summary>What if I typed the wrong email?</summary><p>Sample answer: contact support with your order number so we can correct it and resend.</p></details>
+</section>
+<footer>
+ <div><button data-info="contact">Contact</button><button data-info="terms">Terms</button><button data-info="privacy">Privacy</button><button data-info="refunds">Refunds</button><button data-info="balance">Balance Check</button></div>
+ <p>Your Store Name · support@example.com (sample)<br>Card · Apple Pay · Google Pay · PayPal (planned payment options)</p>
+</footer>
+
+<style>
+.shade{position:fixed;inset:0;background:#0008;z-index:10}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;z-index:11;display:flex;flex-direction:column}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.db{overflow:auto;padding:16px;flex:1}.df{padding:12px 16px;border-top:1px solid var(--line)}
+.item{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.item label,.buyer label{display:block;font-size:13px;margin-top:8px}
+.thumb{display:flex;gap:10px;align-items:center}.thumb svg,.thumb img{width:88px!important;border-radius:6px}
+input[type=checkbox]{width:22px;min-height:22px;vertical-align:middle}
+.line{display:flex;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;z-index:12;display:flex;gap:12px;align-items:center}
+</style>
+<div class="shade" id="shade" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dt" hidden>
+ <div class="dh"><b id="dt">Your cart</b><button id="close">Close</button></div>
+ <div class="db" id="body"></div>
+ <div class="df" id="foot"></div>
+</aside>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+n.toFixed(2),FEE=4.95;
+// name, filter, category block, one-line use
+const B=[["Amazon","Retail","shop","For anything on Amazon"],["Visa","Prepaid","any","Spend where Visa is accepted"],["Walmart","Retail","shop","Groceries, home and more"],["Target","Retail","shop","Style, home and essentials"],["Starbucks","Food","food","Coffee, tea and treats"],["Apple","Retail","","Apps, music and Apple gear"],["DoorDash","Food","food","Meals delivered"],["Netflix","Streaming","","Movies and series"],
+["Chipotle","Food","food","Burritos and bowls"],["Chick-fil-A","Food","food","Chicken meals"],["Uber Eats","Food","food","Food delivery"],["Dunkin'","Food","food","Coffee and donuts"],["PlayStation","Gaming","game","Games and add-ons"],["Xbox","Gaming","game","Games and subscriptions"],["Nintendo eShop","Gaming","game","Downloadable games"],["Roblox","Gaming","game","Robux and items"],["Steam","Gaming","game","PC games"],["Google Play","Gaming","game","Apps and games"],["Costco","Retail","shop","Warehouse shopping"],["Sephora","Beauty","shop","Makeup and skincare"],["Ulta Beauty","Beauty","shop","Beauty favorites"],["Nike","Retail","shop","Shoes and apparel"],["Mastercard","Prepaid","any","Spend where Mastercard is accepted"],["American Express","Prepaid","any","Spend where Amex is accepted"]]
+.map((b,i)=>({name:b[0],type:b[1],block:b[2],use:b[3],i}));
+const COL={Food:["#f07c3e","#a83a12"],Retail:["#3f7cf0","#1b3a8f"],Gaming:["#8a5cf6","#3c1d8f"],Streaming:["#e0487a","#7d1440"],Beauty:["#d96ab4","#7a2468"],Prepaid:["#2bb59a","#0b5a56"]};
+const ICON={Food:'<path d="M8 14h24v12a10 10 0 0 1-10 10h-4A10 10 0 0 1 8 26zM32 17h3a6 6 0 0 1 0 12h-3M14 3v6M20 3v6M26 3v6"/>',Retail:'<path d="M8 13h28l-2 25H10zM15 17v-5a7 7 0 0 1 14 0v5"/>',Gaming:'<path d="M12 12h20c8 0 12 24 4 24-4 0-6-7-9-7H17c-3 0-5 7-9 7-8 0-4-24 4-24zM13 18v8M9 22h8M29 20h.1M33 24h.1"/>',Streaming:'<path d="M5 9h34v24H5zM18 15l11 6-11 6zM14 39h16"/>',Beauty:'<path d="M16 20h12v20H16zM18 20v-8l8-8v16M13 40h18"/>',Prepaid:'<path d="M4 10h36v24H4zM4 18h36M10 27h10"/>'};
+// Licensed card images from your supplier go here, e.g. "Amazon":"images/amazon.png"
+const IMG={};
+let uid=0;
+const art=b=>{
+ if(IMG[b.name])return `<img src="${esc(IMG[b.name])}" alt="${esc(b.name)} gift card" style="width:100%;aspect-ratio:1.586;object-fit:cover;border-radius:12px">`;
+ const[c,d]=COL[b.type],g='g'+(++uid);
+ return `<svg viewBox="0 0 340 228" aria-label="${esc(b.name)} gift card illustration" role="img"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c}"/><stop offset="1" stop-color="${d}"/></linearGradient><linearGradient id="${g}s" x1="0" y1="0" x2="1" y2="1"><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".28"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<rect x="14" y="18" width="316" height="200" rx="16" fill="#0d1b3e" opacity=".18"/><rect x="10" y="10" width="320" height="202" rx="16" fill="${d}"/><rect x="10" y="10" width="320" height="202" rx="16" fill="url(#${g})"/>
+<g fill="#ffd34d"><rect x="250" y="10" width="20" height="202" opacity=".9"/><path d="M260 66C232 26 204 52 229 67Q245 76 260 66C288 26 316 52 291 67Q275 76 260 66Z"/><circle cx="260" cy="66" r="9"/></g>
+<g transform="translate(30 30) scale(1.2)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${ICON[b.type]}</g>
+<text x="30" y="166" fill="#fff" font-size="${b.name.length>13?21:27}" font-weight="800" font-family="system-ui,sans-serif">${esc(b.name)}</text><text x="30" y="192" fill="#fff" opacity=".85" font-size="13" letter-spacing="3" font-family="system-ui,sans-serif">GIFT CARD</text>
+<rect x="10" y="10" width="320" height="202" rx="16" fill="url(#${g}s)"/></svg>`};
+
+let filter="All",pick={},cart=[],buyer={from:"",email:""},seq=1,undo=null,timer;
+try{const s=JSON.parse(localStorage.getItem('gcdemo'));if(s){cart=s.cart.filter(x=>B[x.b]);buyer=s.buyer;seq=s.seq}}catch(e){}
+const save=()=>{try{localStorage.setItem('gcdemo',JSON.stringify({cart,buyer,seq}))}catch(e){}};
+
+const PILLS=["All","Best Sellers","Food","Retail","Gaming","Streaming","Beauty","Prepaid"];
+const BLOCKS={food:["For Food Lovers","Food"],game:["For Gamers","Gaming"],shop:["For Shoppers","Retail"],any:["Use Anywhere","Prepaid"]};
+function grid(){
+ const q=$('#search').value.trim().toLowerCase(),s=$('#sort').value;
+ let l=B.filter(b=>b.name.toLowerCase().includes(q)&&(filter==="All"||(filter==="Best Sellers"?b.i<8:BLOCKS[filter]?b.block===filter:b.type===filter)));
+ if(s!=="f")l.sort((a,b)=>(s==="a"?1:-1)*a.name.localeCompare(b.name));
+ $('#pills').innerHTML=PILLS.map(p=>`<button data-pill="${p}" aria-pressed="${p===filter}">${p}</button>`).join('');
+ $('#count').textContent=(BLOCKS[filter]?BLOCKS[filter][0]+': ':'')+(l.length?l.length+' cards':'No cards match. Clear the search or pick All.');
+ $('#grid').innerHTML=l.map(b=>{const p=pick[b.i]||{a:25};return `<article class="card" data-b="${b.i}">${art(b)}<h3>${esc(b.name)} Gift Card</h3><p>${esc(b.use)}</p>
+ <div class="amts">${[10,25,50,100].map(v=>`<button data-amt="${v}" aria-pressed="${!p.c&&p.a===v}">$${v}</button>`).join('')}<button data-amt="c" aria-pressed="${!!p.c}">Custom</button></div>
+ <input class="cust" type="number" min="10" max="500" step="1" placeholder="$10 to $500" aria-label="Custom amount for ${esc(b.name)}" value="${p.c&&p.a?p.a:''}" ${p.c?'':'hidden'}>
+ <div class="err" role="alert"></div>
+ <div class="tiny">Email delivery${b.type==="Prepaid"?' · '+money(FEE)+' activation fee (sample)':''}</div>
+ <details class="tiny"><summary>Card terms</summary>Expiration, region and redemption limits come from the supplier. Not yet available.</details>
+ <button class="gold" data-add>Add to Cart</button></article>`}).join('');
+}
+const go=f=>{filter=f;$('#search').value='';grid();$('#shop').scrollIntoView()};
+
+const fees=()=>cart.reduce((t,x)=>t+(B[x.b].type==="Prepaid"?FEE*x.q:0),0);
+const sub=()=>cart.reduce((t,x)=>t+x.a*x.q,0);
+const valid=a=>Number.isFinite(a)&&a>=10&&a<=500;
+function totals(){
+ $('#cartBtn').textContent=`Cart (${cart.reduce((t,x)=>t+x.q,0)}) · ${money(sub()+fees())}`;
+ if($('#tot'))$('#tot').innerHTML=`<div class="line"><span>Subtotal</span><span>${money(sub())}</span></div><div class="line"><span>Activation fees (sample)</span><span>${money(fees())}</span></div><div class="line"><b>Total</b><b>${money(sub()+fees())}</b></div>`;
+}
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const field=(x,k,label,type='text')=>`<label>${label}<input type="${type}" data-f="${k}" value="${esc(x[k])}" ${type==='date'?`min="${today()}"`:''}></label>`;
+function cartView(){
+ $('#dt').textContent='Your cart';
+ if(!cart.length){$('#body').innerHTML='<p>Your cart is empty.</p>';$('#foot').innerHTML='';totals();return}
+ $('#body').innerHTML=cart.map(x=>{const b=B[x.b];return `<div class="item" data-id="${x.id}"><div class="thumb">${art(b)}<div><b>${esc(b.name)}</b><br>$<span data-show>${x.a}</span></div></div>
+ <label>Amount ($10 to $500)<input type="number" data-f="a" min="10" max="500" value="${x.a||''}"></label>
+ <div class="row" style="align-items:center;margin-top:8px"><button data-q="-1" aria-label="Decrease quantity">−</button><b>${x.q}</b><button data-q="1" aria-label="Increase quantity">+</button><button data-rm>Remove</button></div>
+ <label><input type="checkbox" data-f="self" ${x.self?'checked':''}> Send to myself</label>
+ <div ${x.self?'hidden':''}>${field(x,'name','Recipient name')}${field(x,'email','Recipient email','email')}</div>
+ ${field(x,'msg','Message (optional)')}${field(x,'date','Delivery date (empty means send now)','date')}
+ <details data-prev><summary>Preview their email</summary><div class="mail"><div class="b"></div></div></details></div>`}).join('')
+ +`<div class="buyer"><label>From: your name<input data-bf="from" value="${esc(buyer.from)}"></label><label>Your email (for the receipt)<input type="email" data-bf="email" value="${esc(buyer.email)}"></label></div>`;
+ const pre=cart.some(x=>B[x.b].type==="Prepaid");
+ $('#foot').innerHTML=`<div id="tot"></div>${pre?'<label class="tiny"><input type="checkbox" id="scam"> I understand gift cards cannot be used to pay taxes, fees, or bills.</label>':''}
+ <div class="err" id="perr" role="alert"></div><button class="gold" id="pay" style="width:100%">Pay Securely (demo)</button><div class="tiny">Demo only. No card details are asked for. Sample refund policy: sales are final once delivered.</div>`;
+ totals();previews();
+}
+function previews(){$$('#body .item').forEach(el=>{const x=cart.find(c=>c.id==el.dataset.id),to=x.self?'you':x.name||'friend';
+ el.querySelector('.mail .b').innerHTML=`<b>Hi ${esc(to)}, you have a gift!</b><div class="g">${esc(B[x.b].name)} Gift Card<br><b>$${esc(x.a)}</b></div>${esc(x.msg)}<div class="tiny">From ${esc(buyer.from||'you')}</div>`})}
+function place(){
+ const mail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);let e='';
+ if(cart.some(x=>!valid(x.a)))e='Each amount must be $10 to $500.';
+ else if(cart.some(x=>!x.self&&(!x.name.trim()||!mail(x.email))))e='Add a name and valid email for each recipient.';
+ else if(!buyer.from.trim()||!mail(buyer.email))e='Add your name and a valid email.';
+ else if(cart.some(x=>x.date&&x.date<today()))e='Delivery date cannot be in the past.';
+ else if($('#scam')&&!$('#scam').checked)e='Tick the scam warning box.';
+ if(e){$('#perr').textContent=e;return}
+ $('#dt').textContent='Demo order confirmation';
+ $('#body').innerHTML=`<h3>Demo complete</h3><p>No money was taken and no email was sent.</p><p>Order <b>DEMO-${1000+seq}</b> · ${money(sub()+fees())}</p>`+cart.map(x=>`<div class="item">${x.q} × ${esc(B[x.b].name)} $${x.a}<br>To: ${esc(x.self?buyer.email:x.email)}<br>Delivery: ${esc(x.date||'now')} (not sent)</div>`).join('');
+ $('#foot').innerHTML='';cart=[];seq++;save();totals();
+}
+let last;
+const open=()=>{last=document.activeElement;$('#drawer').hidden=$('#shade').hidden=false;document.body.style.overflow='hidden';$('#close').focus()};
+const shut=()=>{$('#drawer').hidden=$('#shade').hidden=true;document.body.style.overflow='';last&&last.focus&&last.focus()};
+function toast(t,u){const el=$('#toast');el.innerHTML=esc(t)+(u?' <button id="undo">Undo</button>':'');el.hidden=false;clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,6000)}
+
+const INFO={balance:'Balance checks will link to each brand once a supplier is chosen.',resend:'Resend is not connected in this demo.',contact:'Sample contact: support@example.com',terms:'Terms page: not written yet.',privacy:'Privacy page: not written yet. This demo keeps your cart only in your own browser.',refunds:'Sample: sales are final once delivered; undelivered orders can be refunded.'};
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t){if(e.target.id==='shade')shut();return}
+ const card=t.closest('.card'),item=t.closest('.item'),d=t.dataset;
+ if(d.pill){filter=d.pill;grid()}
+ else if(d.go)go(d.go);
+ else if(d.brand){go("All");$('#search').value=d.brand;grid()}
+ else if(t.id==='sendNow'){go("Best Sellers")}
+ else if(d.info)toast(INFO[d.info]);
+ else if(d.amt){const i=card.dataset.b,custom=d.amt==='c';pick[i]=custom?{a:0,c:true}:{a:+d.amt};
+  card.querySelectorAll('[data-amt]').forEach(x=>x.setAttribute('aria-pressed',x===t));const c=card.querySelector('.cust');c.hidden=!custom;if(custom)c.focus();card.querySelector('.err').textContent=''}
+ else if('add' in d){const i=+card.dataset.b,a=(pick[i]||{a:25}).a;
+  if(!valid(a)){card.querySelector('.err').textContent='Enter an amount from $10 to $500.';return}
+  card.querySelector('.err').textContent='';
+  cart.push({id:seq++,b:i,a,q:1,self:false,name:'',email:'',msg:'',date:''});save();cartView();open()}
+ else if(t.id==='cartBtn'){cartView();open()}
+ else if(t.id==='close')shut();
+ else if(t.id==='pay')place();
+ else if(d.q){const x=cart.find(c=>c.id==item.dataset.id);x.q=Math.min(10,Math.max(1,x.q+ +d.q));save();cartView()}
+ else if('rm' in d){const k=cart.findIndex(c=>c.id==item.dataset.id);undo={k,x:cart.splice(k,1)[0]};save();cartView();toast('Card removed.',true)}
+ else if(t.id==='undo'&&undo){cart.splice(undo.k,0,undo.x);undo=null;save();cartView();$('#toast').hidden=true}
+});
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.id==='search')grid();
+ else if(t.id==='sort')grid();
+ else if(t.classList.contains('cust'))pick[t.closest('.card').dataset.b]={a:+t.value,c:true};
+ else if(t.dataset.bf){buyer[t.dataset.bf]=t.value;save();previews()}
+ else if(t.dataset.f){const el=t.closest('.item'),x=cart.find(c=>c.id==el.dataset.id),k=t.dataset.f;
+  x[k]=k==='self'?t.checked:k==='a'?+t.value:t.value;save();
+  if(k==='self')t.closest('label').nextElementSibling.hidden=x.self;
+  if(k==='a')el.querySelector('[data-show]').textContent=x.a;
+  totals();previews()}
+});
+document.addEventListener('keydown',e=>{
+ if($('#drawer').hidden)return;
+ if(e.key==='Escape')shut();
+ if(e.key==='Tab'){const f=$$('#drawer button,#drawer input,#drawer summary').filter(x=>x.offsetParent);const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){z.focus();e.preventDefault()}else if(!e.shiftKey&&document.activeElement===z){a.focus();e.preventDefault()}}
+});
+$('#heroBrands').innerHTML=B.slice(0,6).map(b=>`<button data-brand="${b.name}">${b.name}</button>`).join('');
+$('#cats').innerHTML=Object.entries(BLOCKS).map(([k,[title,type]])=>`<button data-go="${k}"><svg viewBox="0 0 44 44" fill="none" stroke="${COL[type][1]}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[type]}</svg><b>${title}</b><span class="tiny">${B.filter(b=>b.block===k).map(b=>esc(b.name)).join(', ')}</span></button>`).join('');
+grid();totals();
+</script>
+<!-- POPUP START -->
+<style>
+#fomo{position:fixed;left:16px;bottom:16px;z-index:4;width:340px;box-sizing:border-box;display:flex;gap:12px;align-items:center;background:#fff;color:#172033;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:14px 52px 14px 14px;font:14px/1.4 system-ui,sans-serif;opacity:0;transform:translateY(24px);visibility:hidden;transition:.35s}
+#fomo.on{opacity:1;transform:none;visibility:visible}
+#fomo i{flex:0 0 40px;height:40px;border-radius:50%;background:#f6f7fa;display:grid;place-items:center;font-style:normal;font-size:20px}
+#fomo small{display:block;color:#5b6478}
+#fomo button{position:absolute;top:2px;right:2px;width:44px;height:44px;border:0;background:none;font-size:22px;cursor:pointer;color:#5b6478}
+@media(max-width:600px){#fomo{left:0;right:0;bottom:0;width:100%;border-radius:14px 14px 0 0}}
+@media(prefers-reduced-motion:reduce){#fomo{transition:none}}
+</style>
+<div id="fomo" role="status" aria-live="polite"><i aria-hidden="true"></i><div><b></b><small></small></div><button type="button" aria-label="Close and stop notifications">×</button></div>
+<script>
+(()=>{
+/* ========== CONFIG: edit only this part ========== */
+const CONFIG={
+  brand:"YourStore",
+  delay:4000, show:5000, minGap:12000, maxGap:20000, max:8,  // milliseconds
+  bottomOffset:0,      // pixels: set to the height of your mobile sticky bar
+  hideWhen:"#drawer:not([hidden])",  // no popups while the cart is open
+  feedUrl:"",          // web address of your REAL activity list (JSON)
+  // REAL events only. Empty list = no popups. Formats:
+  // {type:"purchase",name:"",city:"",action:"Visa Gift Card",amount:"$25",at:"2026-12-29T15:00:00-05:00",icon:"🎁"}
+  // {type:"signup",  name:"",city:"",at:"",icon:"👋"}
+  // {type:"stock",   amount:3,icon:"⏳"}     (real stock count)
+  // {type:"viewing", amount:5,icon:"👀"}     (real live visitor count)
+  // {type:"payout",  name:"",action:"",amount:"$50",at:"",icon:"✅"}
+  // "timeAgo" can be used instead of "at", but it will not update itself.
+  messages:[]
+};
+/* ========== end of CONFIG ========== */
+
+const box=document.getElementById("fomo"),preview=location.hash==="#popup-preview";
+const store={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+const key=preview?"fomoPreview":"fomo";
+let shown=preview?0:+store.get(key+"Count")||0,list=[],queue=[],last="",timer,left=0,began=0;
+if(store.get(key+"Off"))return;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const examples=()=>{
+  const card=()=>pick(["Amazon","Visa","Walmart","Target","Starbucks","Apple","DoorDash","Netflix"])+" Gift Card";
+  const amt=()=>pick(["$10","$25","$50","$100"]);
+  return ["A","B","C"].map(n=>({type:"purchase",name:"Name "+n,city:"City "+n,action:card(),amount:amt(),timeAgo:"x minutes ago",icon:"🎁"})).concat([
+    {type:"signup",name:"Name D",city:"City D",timeAgo:"x minutes ago",icon:"👋"},
+    {type:"stock",amount:"X",icon:"⏳"},
+    {type:"viewing",amount:"X",icon:"👀"},
+    {type:"payout",name:"Name E",action:"an action",amount:amt(),timeAgo:"x minutes ago",icon:"✅"}]);
+};
+const ago=m=>{
+  if(!m.at)return m.timeAgo||"";
+  const n=Math.max(1,Math.round((Date.now()-new Date(m.at))/60000));
+  return n<60?n+" min ago":n<1440?Math.round(n/60)+" hr ago":Math.round(n/1440)+" days ago";
+};
+const fresh=m=>!m.at||Date.now()-new Date(m.at)<7*864e5;  // hide events over 7 days old
+const who=m=>m.name+(m.city?" from "+m.city:"");
+const text=m=>({
+  purchase:[who(m)+" just bought: "+m.action,m.amount+" · "+ago(m)],
+  signup:[who(m)+" just signed up",ago(m)],
+  stock:["Only "+m.amount+" left at this price",CONFIG.brand],
+  viewing:[m.amount+" people are viewing this right now",CONFIG.brand],
+  payout:[m.name+" just completed "+m.action,m.amount+" · "+ago(m)]
+})[m.type];
+const next=()=>{
+  if(!queue.length){
+    queue=[...list];
+    for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}
+    if(queue.length>1&&JSON.stringify(queue[0])===last)queue.push(queue.shift());
+  }
+  return queue.shift();
+};
+const later=(fn,ms)=>{clearTimeout(timer);timer=setTimeout(fn,ms)};
+const wait=()=>later(show,CONFIG.minGap+Math.random()*(CONFIG.maxGap-CONFIG.minGap));
+const hide=()=>{box.classList.remove("on");if(shown<CONFIG.max&&list.length>1)wait()};
+const run=ms=>{left=ms;began=Date.now();later(hide,ms)};
+function show(){
+  if(shown>=CONFIG.max)return;
+  if(document.hidden||(CONFIG.hideWhen&&document.querySelector(CONFIG.hideWhen)))return later(show,3000);
+  const m=next(),t=m&&text(m);
+  if(!t)return;
+  last=JSON.stringify(m);shown++;store.set(key+"Count",shown);
+  box.style.bottom=(CONFIG.bottomOffset+(innerWidth>600?16:0))+"px";
+  box.querySelector("i").textContent=m.icon||"🔔";
+  box.querySelector("b").textContent=t[0];
+  box.querySelector("small").textContent=(preview?"EXAMPLE, not real · ":"")+t[1];
+  box.classList.add("on");run(CONFIG.show);
+}
+box.addEventListener("mouseenter",()=>{if(box.classList.contains("on")){clearTimeout(timer);left-=Date.now()-began}});
+box.addEventListener("mouseleave",()=>{if(box.classList.contains("on"))run(Math.max(left,1000))});
+box.querySelector("button").addEventListener("click",()=>{clearTimeout(timer);box.classList.remove("on");store.set(key+"Off","1")});
+const start=async()=>{
+  let data=CONFIG.messages;
+  if(preview)data=examples();
+  else if(CONFIG.feedUrl){try{data=await(await fetch(CONFIG.feedUrl)).json()}catch(e){data=[]}}
+  list=(Array.isArray(data)?data:[]).filter(m=>fresh(m)&&text(m));
+  if(list.length)later(show,CONFIG.delay);
+};
+start();
+})();
+</script>
+<!-- POPUP END -->
+</body>
+</html>
